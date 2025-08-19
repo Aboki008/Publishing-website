@@ -1,0 +1,803 @@
+
+        /* Custom Styles */
+        :root {
+          --primary-green: #28a745; /* A commanding green for research */
+          --secondary-green: #e9f8ed; /* A lighter green for backgrounds */
+          --dark-green: #1E3D2B;
+      }
+
+      .top-nav {
+          background-color: var(--secondary-green);
+          padding: 10px 0;
+          border-bottom: 1px solid #d1e7dd;
+      }
+      .top-nav .nav-link {
+          color: var(--dark-green);
+          font-size: 0.9rem;
+          padding: 0.25rem 0.75rem;
+      }
+
+/* Main Navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030; /* Ensure it's above other elements */
+    background-color: #fff; /* Optional: background for transparency */
+    box-shadow: 0 2px 8px rgba(58, 58, 58, 0.1); /* Soft shadow */
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand img {
+    height: 30px;
+    margin-right: 10px;
+}
+
+.navbar-brand span {
+    color: var(--primary-green);
+    font-weight: bold;
+    font-size: 1.25rem;
+}
+
+.navbar-brand span + span {
+    color: #6c757d;
+    font-weight: normal;
+}
+
+/* Nav Icons */
+.nav-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--dark-green);
+    text-decoration: none;
+    font-size: 0.8rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.nav-icon i {
+    font-size: 1.2rem;
+    margin-bottom: 3px;
+}
+
+
+      /* Mobile adjustments */
+      @media (max-width: 991.98px) {
+          .top-nav {
+              display: none;
+          }
+          .navbar-brand span + span {
+              display: none;
+          }
+          .nav-icon {
+              padding: 0.5rem;
+              font-size: 0.7rem;
+          }
+          .nav-icon i {
+              font-size: 1rem;
+          }
+          .navbar-collapse {
+              background-color: white;
+              padding: 15px;
+              margin-top: 10px;
+              border-radius: 5px;
+              box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+          }
+      }
+      /* Hero Carousel Section with Custom Animations */
+      .hero-carousel {
+          position: relative;
+          overflow: hidden;
+      }
+      .carousel-inner {
+          height: 100vh;
+          min-height: 500px;
+      }
+      .carousel-item {
+          height: 100%;
+          background-size: cover;
+          background-position: center;
+          transition: transform 1.2s ease-in-out, opacity 0.8s ease-in-out;
+          transform: scale(1.1);
+          opacity: 0;
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          display: block !important;
+      }
+
+      /* Text Animation Styles */
+      .hero-content {
+          position: relative;
+          z-index: 1;
+          text-align: center;
+          max-width: 800px;
+          margin: 0 auto;
+          padding: 0 20px;
+          opacity: 0;
+          transform: translateY(30px);
+          transition: all 0.8s ease 0.4s;
+      }
+      .carousel-item.active .hero-content {
+          opacity: 1;
+          transform: translateY(0);
+      }
+      .hero-title {
+          font-size: 3rem;
+          margin-bottom: 20px;
+          font-weight: 700;
+          color: var(--dark-green);
+          text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+          transition: all 0.6s ease 0.6s;
+          transform: translateY(20px);
+          opacity: 0;
+      }
+      .carousel-item.active .hero-title {
+          transform: translateY(0);
+          opacity: 1;
+      }
+      .hero-changing-text {
+          font-size: 1.8rem;
+          font-weight: 500;
+          margin-bottom: 30px;
+          min-height: 60px;
+          color: var(--primary-green);
+          text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+          transition: all 0.6s ease 0.8s;
+          transform: translateY(20px);
+          opacity: 0;
+      }
+      .carousel-item.active .hero-changing-text {
+          transform: translateY(0);
+          opacity: 1;
+      }
+      .btn-get-started {
+          background-color: var(--primary-green);
+          color: white;
+          padding: 12px 30px;
+          font-size: 1.1rem;
+          font-weight: 600;
+          border-radius: 30px;
+          border: none;
+          transition: all 0.6s ease 1s, transform 0.3s ease;
+          transform: translateY(20px);
+          opacity: 0;
+      }
+      .carousel-item.active .btn-get-started {
+          transform: translateY(0);
+          opacity: 1;
+      }
+      .btn-get-started:hover {
+          background-color: var(--primary-green);
+          transform: translateY(-2px);
+          box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      }
+
+      /* Carousel Controls */
+      .carousel-control-prev,
+      .carousel-control-next {
+          width: 50px;
+          height: 50px;
+          background-color: rgba(0,0,0,0.3);
+          border-radius: 50%;
+          top: 50%;
+          transform: translateY(-50%);
+          opacity: 0;
+          transition: opacity 0.3s ease;
+      }
+      .hero-carousel:hover .carousel-control-prev,
+      .hero-carousel:hover .carousel-control-next {
+          opacity: 1;
+      }
+      .carousel-indicators {
+          bottom: 30px;
+      }
+      .carousel-indicators button {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          border: 2px solid white;
+          background-color: transparent;
+          transition: background-color 0.6s ease;
+      }
+      .carousel-indicators button.active {
+          background-color: white;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+          .carousel-inner {
+              height: 70vh;
+              min-height: 400px;
+          }
+          .hero-title {
+              font-size: 2.2rem;
+          }
+          .hero-changing-text {
+              font-size: 1.4rem;
+              min-height: 50px;
+          }
+          .carousel-control-prev,
+          .carousel-control-next {
+              opacity: 1;
+              width: 40px;
+              height: 40px;
+          }
+      }
+
+      /* Rest of your existing styles for other sections */
+      .steps-section {
+          padding: 60px 0;
+          text-align: center;
+      }
+      .steps-section h2 {
+          font-size: 2.5rem;
+          color: #333;
+          margin-bottom: 40px;
+      }
+      .steps-container {
+          display: flex;
+          justify-content: space-around;
+          align-items: center;
+          max-width: 900px;
+          margin: 0 auto;
+          position: relative;
+      }
+      .step {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: 120px;
+      }
+      .step-circle {
+          background-color: var(--primary-green);
+          color: white;
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin-bottom: 10px;
+          font-size: 1.5rem;
+      }
+      .step-text {
+          font-size: 0.9rem;
+          color: #555;
+          text-align: center;
+      }
+      .steps-container::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 10%;
+          right: 10%;
+          height: 3px;
+          background-color: #ccc;
+          transform: translateY(-50%);
+          z-index: -1;
+          border-radius: 2px;
+      }
+      @media (max-width: 768px) {
+          .steps-container {
+              flex-direction: column;
+              align-items: center;
+              max-width: 300px;
+          }
+          .step {
+              margin-bottom: 40px;
+          }
+          .steps-container::before {
+              content: none;
+          }
+      }
+
+      /* Publication Categories Section */
+      .publication-categories-section {
+          padding: 60px 0;
+          text-align: center;
+          background-color: #f9f9f9;
+      }
+      .publication-categories-section h2 {
+          font-size: 2.5rem;
+          color: #333;
+          margin-bottom: 40px;
+      }
+      .categories-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+          gap: 20px;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+      }
+      .category-box {
+          position: relative;
+          overflow: hidden;
+          border-radius: 5px;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+          transition: transform 0.3s ease;
+      }
+      .category-box:hover {
+          transform: translateY(-5px);
+      }
+      .category-image {
+          width: 100%;
+          height: 150px;
+          object-fit: cover;
+          display: block;
+      }
+      .category-overlay {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          background-color: var(--dark-green);
+          color: white;
+          padding: 15px;
+          text-align: center;
+          font-size: 1rem;
+          font-weight: bold;
+      }
+
+      /* About Us Section */
+      .about-us-section {
+          padding: 60px 0;
+          background-color: white;
+      }
+      .about-us-container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+          display: flex;
+          align-items: center;
+          gap: 40px;
+      }
+      .about-us-content {
+          flex: 1;
+      }
+      .about-us-image {
+          flex: 1;
+          text-align: center;
+      }
+      .about-us-image img {
+          max-width: 100%;
+          height: auto;
+          border-radius: 5px;
+      }
+      .about-us-title {
+          font-size: 2.5rem;
+          color: #333;
+          margin-bottom: 15px;
+          position: relative;
+          padding-bottom: 10px;
+      }
+      .about-us-title::before {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 50px;
+          height: 3px;
+          background-color: #004d80;
+      }
+      .about-us-text {
+          color: #555;
+          line-height: 1.6;
+          margin-bottom: 20px;
+      }
+      .about-us-button {
+          background-color: var(--dark-green);
+          color: white;
+          border: none;
+          padding: 10px 20px;
+          border-radius: 5px;
+          font-size: 1rem;
+          cursor: pointer;
+          text-decoration: none;
+          transition: background-color 0.3s ease;
+          display: inline-block;
+      }
+      .about-us-button:hover {
+          background-color: var(--primary-green);
+      }
+
+      @media (max-width: 768px) {
+          .about-us-container {
+              flex-direction: column;
+          }
+          .about-us-content, .about-us-image {
+              flex: none;
+              width: 100%;
+          }
+          .about-us-image {
+              margin-top: 30px;
+          }
+      }
+
+      /* Our Journals Section - Updated for 4 columns on desktop, 2 on mobile */
+      .our-journals-section {
+          padding: 60px 0;
+          background-color: #f9f9f9;
+          text-align: center;
+      }
+      .our-journals-section h2 {
+          font-size: 2.5rem;
+          color: #333;
+          margin-bottom: 40px;
+      }
+      .journals-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr); /* 4 columns on desktop */
+          gap: 20px;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+      }
+      .journal-card {
+          background-color: white;
+          border: 1px solid #ddd;
+          border-radius: 5px;
+          padding: 20px;
+          text-align: center;
+          transition: transform 0.3s ease;
+      }
+      .journal-card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      }
+      .journal-logo {
+          width: 100%;
+          max-height: 100px;
+          object-fit: contain;
+          margin-bottom: 15px;
+      }
+      .journal-title {
+          font-size: 0.8rem;
+          color: var(--primary-green);
+          margin-bottom: 10px;
+          min-height: 50px;
+          display: flex;
+      }
+      .journal-info {
+          color: #555;
+          font-size: 0.8rem;
+          margin-bottom: 15px;
+          text-align: left;
+      }
+      .journal-info i {
+          color: #28a745;
+          margin-right: 5px;
+      }
+      .journal-buttons {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+      }
+      .journal-button {
+          background-color: var(--dark-green);
+          color: white;
+          border: none;
+          padding: 8px 15px;
+          border-radius: 5px;
+          font-size: 0.8rem;
+          cursor: pointer;
+          text-decoration: none;
+          transition: background-color 0.3s ease;
+      }
+      .journal-button:hover {
+          background-color: #0056b3;
+      }
+
+      @media (max-width: 992px) {
+          .journals-grid {
+              grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+          }
+      }
+
+      @media (max-width: 576px) {
+          .journals-grid {
+              grid-template-columns: 1fr; /* 1 column on mobile */
+          }
+      }
+
+      /* Call for Papers Section */
+      .call-for-papers-section {
+          padding: 60px 0;
+          background-color: var(--secondary-green);
+          color: var(--dark-green);
+          text-align: center;
+      }
+      .call-for-papers-section h2 {
+          font-size: 2.5rem;
+          margin-bottom: 20px;
+      }
+      .call-for-papers-section p {
+          font-size: 1.1rem;
+          max-width: 800px;
+          margin: 0 auto 30px;
+          line-height: 1.6;
+      }
+      .call-for-papers-button {
+          background-color: var(--dark-green);
+          color: white;
+          border: none;
+          padding: 12px 30px;
+          font-size: 1.1rem;
+          font-weight: 600;
+          border-radius: 30px;
+          text-decoration: none;
+          transition: all 0.3s ease;
+          display: inline-block;
+      }
+      .call-for-papers-button:hover {
+          background-color: var(--dark-green);
+          transform: translateY(-2px);
+          box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      }
+
+      /* Footer Styles */
+      .site-footer {
+          background-color: #343a40;
+          color: white;
+          padding: 40px 0;
+          font-size: 0.9rem;
+      }
+      .footer-container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          gap: 30px;
+      }
+      .footer-col {
+          margin-bottom: 20px;
+      }
+      .footer-col h6 {
+          color: white;
+          margin-bottom: 15px;
+          font-size: 1.1rem;
+      }
+      .footer-col p {
+          color: #ccc;
+          line-height: 1.6;
+      }
+      .footer-col ul {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+      }
+      .footer-col ul li {
+          margin-bottom: 10px;
+      }
+      .footer-col ul li a {
+          color: #ccc;
+          text-decoration: none;
+          transition: color 0.3s ease;
+      }
+      .footer-col ul li a:hover {
+          color: white;
+      }
+      .footer-bottom {
+          background-color: #212529;
+          padding: 20px 0;
+          text-align: center;
+      }
+      .footer-bottom p {
+          color: #ccc;
+          margin-bottom: 0;
+      }
+      /* Our Global Publishing Impact Section - Updated */
+      .global-impact-section {
+          padding: 60px 0;
+          background-color: var(--secondary-green);
+          text-align: center;
+      }
+
+      .global-impact-section .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+      }
+
+      .global-impact-section h2 {
+          font-size: 2.5rem;
+          color: var(--dark-green);
+          margin-bottom: 40px;
+      }
+
+      .impact-stats-row {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-around;
+          gap: 30px;
+      }
+
+      .impact-stat-box {
+          background-color: white;
+          border-radius: 8px;
+          padding: 30px;
+          text-align: center;
+          flex-basis: calc(25% - 30px); /* Approximately 25% width for each box with spacing */
+          box-sizing: border-box;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      @media (max-width: 992px) {
+          .impact-stat-box {
+              flex-basis: calc(50% - 30px); /* 50% width for two boxes in a row on medium screens */
+          }
+      }
+
+      @media (max-width: 768px) {
+          .impact-stat-box {
+              flex-basis: 100%; /* Full width for single box on small screens */
+          }
+      }
+
+      .impact-icon {
+          width: 80px; /* Adjust icon size as needed */
+          height: 80px;
+          margin: 0 auto 20px;
+          border-radius: 50%;
+          background-color: var(--primary-green);
+          color: white;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-size: 2rem; /* Adjust icon size */
+      }
+
+      .impact-number {
+          font-size: 2rem;
+          font-weight: bold;
+          color: var(--primary-green);
+          margin-bottom: 10px;
+      }
+
+      .impact-title {
+          font-size: 1.2rem;
+          color: var(--dark-green);
+          margin-bottom: 10px;
+          font-weight: bold;
+      }
+
+      .impact-description {
+          color: #777;
+          font-size: 0.9rem;
+          line-height: 1.5;
+      }
+
+      /* Upcoming Events Section */
+      .upcoming-events-section {
+          padding: 60px 0;
+          background-color: #fff;
+          text-align: center;
+      }
+
+      .upcoming-events-section .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+      }
+
+      .upcoming-events-section h2 {
+          font-size: 2.5rem;
+          color: var(--dark-green);
+          margin-bottom: 40px;
+      }
+
+      .event-list {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 30px;
+          text-align: left;
+      }
+
+      .event-item {
+          background-color: #f9f9f9;
+          border-radius: 8px;
+          padding: 20px;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .event-date {
+          font-size: 1.1rem;
+          color: var(--primary-green);
+          font-weight: bold;
+          margin-bottom: 10px;
+      }
+
+      .event-title {
+          font-size: 1.2rem;
+          color: var(--dark-green);
+          margin-bottom: 10px;
+      }
+
+      .event-description {
+          color: #555;
+          font-size: 0.9rem;
+          line-height: 1.5;
+      }
+      /* my form*/
+
+.my-form{
+background: var(--dark-green);
+color: #fff;
+max-width: 100%;
+margin-inline: auto;
+padding: 2rem;
+box-shadow: 0 4px 6px 0px rgba(0, 0, 0, 0.5);
+}
+.modal-dialog .btn-close{
+position: absolute;
+right: 0;
+padding: 1rem;
+}
+
+.modal-body{
+padding: 0;
+}
+
+.my-form h1{
+font-weight: bold;
+text-align: center;
+font-size: 2.5rem;
+}
+
+.my-form .form-control{
+background-color: inherit;
+color: #fff;
+border: none;
+border-bottom: 1px solid #fff;
+border-radius: 0;
+padding-left: 0;
+transition: all ease 0.3s;
+}
+
+.my-form .form-control:focus{
+background-color: inherit;
+color: #fff;
+box-shadow: none;
+border-color: #fff;
+}
+
+.my-form .form-control:hover{
+transform: scale(1,1.3);
+}
+
+.my-form .btn{
+border-radius: 0;
+width: 100%;
+font-weight: bold;
+background-color: #fff;
+color: #6cad55;
+box-shadow: rgba(0, 0, 0, 0.1);
+transition: all ease 0.2s;
+}
+
+.my-form .btn:hover{
+background-color: rgb(239, 240, 237);
+transform: scale(1.1,1.1);
+}
+
+.my-form p{
+text-align: center;
+color: #fff;
+}
+
+.my-form a{
+text-decoration: none;
+color: #ffc107;
+}
+
+.my-form a:hover{
+text-decoration: underline #fff;
+}
+
+/*end of form*/
